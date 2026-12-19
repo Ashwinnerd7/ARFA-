@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARFA (Ajeetha Revenge for Ajay) — JEE Main CBT Portal</title>
+  <style>
+    /* =========================================================
+       CSS RESET & DESIGN TOKENS (100% Offline, No External CDNs)
+       ========================================================= */
+    :root {
+      --navy: #0f2d5e;
+      --navy-dark: #091d3e;
+      --navy-light: #1a458a;
+      --accent-blue: #1e6bc4;
+      --bg-page: #f0f3f8;
+      --bg-card: #ffffff;
+      --border: #d0d7e2;
+      --text-main: #1b2432;
+      --text-muted: #526075;
+
+      /* Official NTA Palette State Colours */
+      --nta-not-visited: #e2e6ec;
+      --nta-not-visited-text: #2c3a4f;
+      --nta-not-answered: #d9381e;
+      --nta-answered: #2e8b57;
+      --nta-marked: #6b3fa0;
+      --nta-green-dot: #38e54d;
+
+      --success-bg: #eaf6ee;
+      --danger-bg: #fdecec;
+      --warn-bg: #fff6e0;
+      --warn-text: #9a6000;
+      --shadow-sm: 0 2px 6px rgba(15, 45, 94, 0.08);
+      --shadow-md: 0 6px 20px rgba(15, 45, 94, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       TOP HEADER BAR (Shared Official NTA Navy Styling)
+       ========================================================= */
+    .top-header {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text .subtitle {
+      font-size: 0.78rem;
+      color: #d6e4ff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .org-pill {
+      background: rgba(255, 215, 0, 0.18);
+      color: #ffe27a;
+      border: 1px solid rgba(255, 226, 122, 0.4);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .candidate-chip {
+      font-size: 0.85rem;
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .candidate-chip .name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .candidate-chip .role {
+      font-size: 0.72rem;
+      color: #c8d9f5;
+    }
+
+    .timer-pill {
+      background: #ffffff;
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.8px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 0 0 2px rgba(15, 45, 94, 0.15);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .timer-pill.warning {
+      background: #fff3cd;
+      color: #855200;
+      box-shadow: inset 0 0 0 2px #f0ad4e;
+    }
+
+    .timer-pill.danger {
+      background: #fde8e8;
+      color: #b91c1c;
+      box-shadow: inset 0 0 0 2px #dc2626;
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* =========================================================
+       SCREEN 1: WELCOME & INSTRUCTIONS
+       ========================================================= */
+    .welcome-wrapper {
+      max-width: 1060px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      background: #eef3fb;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .exam-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .summary-tile {
+      background: linear-gradient(180deg, #f8fafd 0%, #eef3fb 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .summary-tile .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .summary-tile .lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .candidate-form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(30, 107, 196, 0.14);
+    }
+
+    .instructions-list {
+      padding-left: 20px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .instructions-list li {
+      margin-bottom: 8px;
+    }
+
+    .legend-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .legend-table th,
+    .legend-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .legend-table th {
+      background: #f5f7fb;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Official NTA Badge Shapes */
+    .nta-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      position: relative;
+      user-select: none;
+      border: 1px solid transparent;
+    }
+
+    .nta-badge.not-visited {
+      background: var(--nta-not-visited);
+      color: var(--nta-not-visited-text);
+      border-color: #b7c0ce;
+      border-radius: 4px;
+    }
+
+    .nta-badge.not-answered {
+      background: var(--nta-not-answered);
+      color: #ffffff;
+      border-radius: 4px 4px 12px 12px;
+    }
+
+    .nta-badge.answered {
+      background: var(--nta-answered);
+      color: #ffffff;
+      border-radius: 12px 12px 4px 4px;
+    }
+
+    .nta-badge.marked {
+      background: var(--nta-marked);
+      color: #ffffff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+    }
+
+    .nta-badge.marked-answered {
+      background: var(--nta-marked);
+      color: #ffffff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+    }
+
+    .nta-badge.marked-answered::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 11px;
+      height: 11px;
+      background: var(--nta-green-dot);
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .declaration-box {
+      background: #f8fafd;
+      border: 1.5px solid #c3d2e8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .declaration-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .declaration-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inline-error {
+      margin-top: 10px;
+      background: var(--danger-bg);
+      color: #b91c1c;
+      border: 1px solid #f5bcbc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .subtle-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f6f8fb;
+      border-left: 3px solid var(--accent-blue);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .start-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+
+    .btn-save {
+      background: var(--nta-answered);
+      color: #ffffff;
+    }
+    .btn-save:hover:not(:disabled) { background: #247146; }
+
+    .btn-purple {
+      background: var(--nta-marked);
+      color: #ffffff;
+    }
+    .btn-purple:hover:not(:disabled) { background: #553182; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f2f5fa; border-color: #9cb0cc; }
+
+    .btn-danger {
+      background: var(--nta-not-answered);
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b82d17; }
+
+    .btn-lg {
+      padding: 13px 38px;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================
+       SCREEN 2: LIVE CBT EXAMINATION LAYOUT
+       ========================================================= */
+    .exam-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section-tabs-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .section-tab {
+      background: #edf2f9;
+      color: var(--navy);
+      border: 1.5px solid #cbd6e6;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      background: #dfe8f6;
+    }
+
+    .section-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .tab-badge {
+      background: rgba(15, 45, 94, 0.12);
+      color: var(--navy);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .section-tab.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .mobile-palette-toggle {
+      display: none;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-main-split {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Question Area (~72%) */
+    .question-pane {
+      flex: 1 1 72%;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .q-meta-bar {
+      background: #f5f8fc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .q-number-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .meta-tag.subject {
+      background: #e1ecfc;
+      color: var(--navy);
+    }
+
+    .meta-tag.topic {
+      background: #f0f2f5;
+      color: #3a4659;
+    }
+
+    .meta-tag.marks {
+      background: #eaf6ee;
+      color: #1f6b3e;
+      border: 1px solid #b7dfc5;
+    }
+
+    .q-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+
+    .q-stem {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: #141c28;
+      margin-bottom: 22px;
+      line-height: 1.65;
+      max-width: 900px;
+    }
+
+    /* Crisp CSS Determinant Matrix (for Q81) */
+    .math-det {
+      display: inline-table;
+      vertical-align: middle;
+      border-left: 2px solid #141c28;
+      border-right: 2px solid #141c28;
+      margin: 0 6px;
+      padding: 2px 8px;
+      border-collapse: collapse;
+      line-height: 1.3;
+    }
+
+    .math-det td {
+      padding: 2px 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-row:hover {
+      background: #f4f8ff;
+      border-color: #8ab0e6;
+    }
+
+    .option-row.selected {
+      background: #e9f2ff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .opt-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #7f8fa6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .option-row.selected .opt-radio {
+      border-color: var(--accent-blue);
+    }
+
+    .option-row.selected .opt-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .opt-label {
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 28px;
+      font-size: 0.96rem;
+    }
+
+    .opt-text {
+      font-size: 1rem;
+      color: #1d2636;
+      flex: 1;
+    }
+
+    .q-toast {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #eef6ff;
+      color: var(--navy);
+      border: 1px solid #bcd4f5;
+      max-width: 820px;
+    }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      background: #f5f8fc;
+      border-top: 1px solid var(--border);
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Palette Sidebar (~28%) */
+    .palette-sidebar {
+      flex: 0 0 320px;
+      width: 320px;
+      background: #f8fafd;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-profile {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      min-width: 0;
+    }
+
+    .profile-info .p-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-info .p-org {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .status-summary-grid {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+      flex-shrink: 0;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .status-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .status-item .nta-badge {
+      width: 26px;
+      height: 23px;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .status-item .nta-badge.marked,
+    .status-item .nta-badge.marked-answered {
+      width: 25px;
+      height: 25px;
+    }
+
+    .status-item .nta-badge.marked-answered::after {
+      width: 9px;
+      height: 9px;
+    }
+
+    .palette-header {
+      background: #e6eef9;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .palette-header span {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .palette-view-toggle {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid #bfd0e6;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .palette-view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .palette-view-toggle button.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .palette-grid-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pal-btn {
+      height: 36px;
+      width: 100%;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.08s ease;
+    }
+
+    .pal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .pal-btn.not_visited {
+      background: var(--nta-not-visited);
+      color: var(--nta-not-visited-text);
+      border-color: #b7c0ce;
+      border-radius: 4px;
+    }
+
+    .pal-btn.not_answered {
+      background: var(--nta-not-answered);
+      color: #ffffff;
+      border-radius: 4px 4px 12px 12px;
+    }
+
+    .pal-btn.answered {
+      background: var(--nta-answered);
+      color: #ffffff;
+      border-radius: 12px 12px 4px 4px;
+    }
+
+    .pal-btn.marked {
+      background: var(--nta-marked);
+      color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .pal-btn.marked_answered {
+      background: var(--nta-marked);
+      color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .pal-btn.marked_answered::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      background: var(--nta-green-dot);
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .pal-btn.current {
+      box-shadow: 0 0 0 3px #1e6bc4, 0 0 0 5px rgba(30, 107, 196, 0.28);
+      z-index: 2;
+    }
+
+    .sidebar-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer .btn {
+      width: 100%;
+      padding: 11px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+       IN-PAGE CONFIRMATION MODAL (No window.confirm!)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 29, 62, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .modal-summary-table th,
+    .modal-summary-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .modal-summary-table th {
+      background: #f4f7fb;
+      color: var(--navy);
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      background: #f5f8fc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       SCREEN 3: RESULT & DETAILED ANALYSIS
+       ========================================================= */
+    .result-wrapper {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .scorecard-hero {
+      background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .scorecard-hero h2 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .scorecard-meta {
+      font-size: 0.88rem;
+      color: #d6e4ff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.primary {
+      border-top: 4px solid var(--navy);
+    }
+    .kpi-card.correct {
+      border-top: 4px solid var(--nta-answered);
+    }
+    .kpi-card.incorrect {
+      border-top: 4px solid var(--nta-not-answered);
+    }
+    .kpi-card.unattempted {
+      border-top: 4px solid #8a97ab;
+    }
+    .kpi-card.accuracy {
+      border-top: 4px solid var(--accent-blue);
+    }
+
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-card.correct .kpi-value { color: var(--nta-answered); }
+    .kpi-card.incorrect .kpi-value { color: var(--nta-not-answered); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .perf-table-wrap {
+      overflow-x: auto;
+    }
+
+    .perf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .perf-table th,
+    .perf-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .perf-table th:first-child,
+    .perf-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .perf-table th {
+      background: #f4f7fb;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .perf-table tr.total-row td {
+      background: #eef3fb;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      min-width: 90px;
+      height: 8px;
+      background: #e3e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--nta-answered);
+      border-radius: 999px;
+    }
+
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid #8a97ab;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .review-card.status-correct { border-left-color: var(--nta-answered); }
+    .review-card.status-incorrect { border-left-color: var(--nta-not-answered); }
+
+    .review-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rev-marks {
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .rev-marks.pos { background: var(--success-bg); color: #1b6b3a; }
+    .rev-marks.neg { background: var(--danger-bg); color: #b91c1c; }
+    .rev-marks.zero { background: #eef1f5; color: #526075; }
+
+    .rev-question {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .rev-answers-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .rev-ans-box {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafd;
+    }
+
+    .rev-ans-box.user-correct {
+      background: var(--success-bg);
+      border-color: #a9dec0;
+      color: #165930;
+    }
+
+    .rev-ans-box.user-wrong {
+      background: var(--danger-bg);
+      border-color: #f3b8b8;
+      color: #9e1b1b;
+    }
+
+    .rev-ans-box.correct-key {
+      background: var(--success-bg);
+      border-color: #a9dec0;
+      color: #165930;
+    }
+
+    .rev-exp {
+      font-size: 0.88rem;
+      color: #364357;
+      background: #f5f7fb;
+      border-left: 3px solid var(--accent-blue);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* =========================================================
+       RESPONSIVE DESIGN (Mobile & Tablet)
+       ========================================================= */
+    @media (max-width: 960px) {
+      .exam-summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .candidate-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mobile-palette-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .palette-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 300px;
+        max-width: 88vw;
+        z-index: 400;
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.25);
+      }
+      .palette-sidebar.open {
+        transform: translateX(0);
+      }
+      .rev-answers-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        padding: 8px 12px;
+      }
+      .brand-text h1 {
+        font-size: 0.96rem;
+      }
+      .candidate-chip {
+        display: none;
+      }
+      .timer-pill {
+        font-size: 0.88rem;
+        padding: 5px 10px;
+      }
+      .q-scroll-body {
+        padding: 16px;
+      }
+      .action-bar {
+        padding: 10px 12px;
+      }
+      .btn {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================
+       PRINT STYLESHEET (Clean Scorecard Printing)
+       ========================================================= */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header,
+      .no-print {
+        display: none !important;
+      }
+      .result-wrapper {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card, .scorecard-hero, .kpi-card, .review-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .scorecard-hero {
+        color: #0f2d5e;
+        background: #f0f4fa !important;
+        border: 2px solid #0f2d5e;
+      }
+      .scorecard-meta {
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       SHARED TOP HEADER
+       ========================================================= -->
+  <header class="top-header" id="topHeader">
+    <div class="brand-group">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffe27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>ARFA (Ajeetha Revenge for Ajay)</h1>
+        <div class="subtitle">
+          <span>JEE Main Pattern CBT | 100 Questions | 400 Marks</span>
+          <span class="org-pill">Organised by: Ajeetha Buvi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right hidden" id="examHeaderRight">
+      <div class="candidate-chip">
+        <div class="name" id="headerCandidateName">Student</div>
+        <div class="role" id="headerRollNo">Roll: N/A</div>
+      </div>
+      <div class="timer-pill" id="timerPill" title="Time Remaining">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerDisplay">03:00:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SCREEN 1: WELCOME / INSTRUCTIONS
+       ========================================================= -->
+  <main id="welcomeScreen" class="welcome-wrapper">
+    <div class="card">
+      <div class="card-header">
+        <span>Examination Overview &amp; Candidate Registration</span>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Organised by: <strong style="color:var(--navy);">Ajeetha Buvi</strong></span>
+      </div>
+      <div class="card-body">
+        <div class="exam-summary-strip">
+          <div class="summary-tile">
+            <div class="val">100</div>
+            <div class="lbl">Total Questions</div>
+          </div>
+          <div class="summary-tile">
+            <div class="val">33 / 33 / 34</div>
+            <div class="lbl">Phy / Chem / Math</div>
+          </div>
+          <div class="summary-tile">
+            <div class="val">+4 / −1 / 0</div>
+            <div class="lbl">JEE Marking Scheme</div>
+          </div>
+          <div class="summary-tile">
+            <div class="val">400</div>
+            <div class="lbl">Maximum Marks</div>
+          </div>
+        </div>
+
+        <div class="candidate-form-grid">
+          <div class="form-group">
+            <label for="studentNameInput">Candidate Full Name</label>
+            <input type="text" id="studentNameInput" placeholder="Enter your name (default: Student)" maxlength="60" />
+          </div>
+          <div class="form-group">
+            <label for="rollNoInput">Roll Number (Optional)</label>
+            <input type="text" id="rollNoInput" placeholder="e.g. ARFA-2026-001" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="durationSelect">Examination Duration</label>
+            <select id="durationSelect">
+              <option value="180" selected>180 Minutes (Standard 3 Hours)</option>
+              <option value="200">200 Minutes (3 hrs 20 mins)</option>
+              <option value="240">240 Minutes (4 Hours)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>General Instructions — Please Read Carefully</span>
+      </div>
+      <div class="card-body">
+        <ol class="instructions-list">
+          <li>Total duration of the <strong>ARFA (Ajeetha Revenge for Ajay)</strong> examination is selected above (default <strong>180 minutes</strong>). The clock is set at the server and will auto-submit your test when it reaches <strong>00:00:00</strong>.</li>
+          <li>The paper consists of <strong>100 multiple-choice questions</strong> across three sections: <strong>Physics (Q1–Q33)</strong>, <strong>Chemistry (Q34–Q66)</strong>, and <strong>Mathematics (Q67–Q100)</strong>.</li>
+          <li><strong>Marking System (JEE Main):</strong> Each correct answer awards <strong>+4 marks</strong>, each incorrect answer deducts <strong>−1 mark</strong>, and unattempted questions receive <strong>0 marks</strong>.</li>
+          <li>The Question Palette displayed on the right side of the screen will show the status of each question using the official colour-coded symbols below:</li>
+        </ol>
+
+        <table class="legend-table">
+          <thead>
+            <tr>
+              <th style="width:76px;text-align:center;">Symbol</th>
+              <th style="width:240px;">Status</th>
+              <th>Meaning &amp; Evaluation Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;"><span class="nta-badge not-visited">1</span></td>
+              <td><strong>Not Visited</strong></td>
+              <td>You have not visited the question yet.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><span class="nta-badge not-answered">2</span></td>
+              <td><strong>Not Answered</strong></td>
+              <td>You have visited the question, but have not answered it yet.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><span class="nta-badge answered">3</span></td>
+              <td><strong>Answered</strong></td>
+              <td>You have answered the question. It will be evaluated.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><span class="nta-badge marked">4</span></td>
+              <td><strong>Marked for Review</strong></td>
+              <td>You have not answered the question, but marked it for review. Not evaluated.</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><span class="nta-badge marked-answered">5</span></td>
+              <td><strong>Answered &amp; Marked for Review</strong></td>
+              <td>You have answered and marked it for review. <strong>Counted for evaluation</strong> per NTA rules.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="declaration-box">
+          <label class="declaration-label" for="agreeCheckbox">
+            <input type="checkbox" id="agreeCheckbox" />
+            <span>I have read and understood all instructions. All computer hardware allotted to me is in proper working condition. I agree to abide by the rules of <strong>ARFA (Ajeetha Revenge for Ajay)</strong> organised by <strong>Ajeetha Buvi</strong>.</span>
+          </label>
+          <div id="agreeError" class="inline-error hidden" role="alert">
+            Please tick the declaration checkbox above before clicking "Start Test".
+          </div>
+        </div>
+
+        <div class="subtle-note">
+          <strong>Note:</strong> Questions are high-weightage JEE Main–pattern problems modelled on recurring 2021–2025 exam concepts. Easily editable inside the <code>QUESTIONS</code> array in code.
+        </div>
+
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startTestBtn">
+            Start Test
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SCREEN 2: LIVE CBT EXAMINATION
+       ========================================================= -->
+  <section id="examScreen" class="exam-shell hidden" aria-label="Live Examination">
+    <!-- Subject Tabs Bar -->
+    <div class="section-tabs-bar">
+      <div class="tabs-list" role="tablist">
+        <button type="button" class="section-tab active" data-subject="Physics" id="tabPhysics">
+          PHYSICS (33) <span class="tab-badge" id="badgePhysics">0/33</span>
+        </button>
+        <button type="button" class="section-tab" data-subject="Chemistry" id="tabChemistry">
+          CHEMISTRY (33) <span class="tab-badge" id="badgeChemistry">0/33</span>
+        </button>
+        <button type="button" class="section-tab" data-subject="Mathematics" id="tabMathematics">
+          MATHEMATICS (34) <span class="tab-badge" id="badgeMathematics">0/34</span>
+        </button>
+      </div>
+      <button type="button" class="mobile-palette-toggle" id="mobilePaletteBtn">
+        Palette &amp; Submit
+      </button>
+    </div>
+
+    <!-- Main Split Area -->
+    <div class="exam-main-split">
+      <!-- Left Question Pane -->
+      <div class="question-pane">
+        <div class="q-meta-bar">
+          <div class="q-number-title" id="qNumberTitle">Question No. 1</div>
+          <div class="q-badges">
+            <span class="meta-tag subject" id="qSubjectBadge">Physics</span>
+            <span class="meta-tag topic" id="qTopicBadge">Units &amp; Dimensions</span>
+            <span class="meta-tag marks">Marks: +4 / −1</span>
+          </div>
+        </div>
+
+        <div class="q-scroll-body">
+          <div class="q-stem" id="qStem"></div>
+          <div class="options-list" id="optionsList" role="radiogroup" aria-label="Answer Options"></div>
+          <div class="q-toast hidden" id="qToast"></div>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-group">
+            <button type="button" class="btn btn-outline" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline" id="clearBtn">Clear Response</button>
+            <button type="button" class="btn btn-purple" id="markNextBtn">Mark for Review &amp; Next</button>
+          </div>
+          <div class="action-group">
+            <button type="button" class="btn btn-save" id="saveNextBtn">Save &amp; Next</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Next Question</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Question Palette Sidebar -->
+      <aside class="palette-sidebar" id="paletteSidebar" aria-label="Question Palette">
+        <div class="sidebar-profile">
+          <div class="avatar-circle" id="avatarInitials">ST</div>
+          <div class="profile-info">
+            <div class="p-name" id="sidebarCandidateName">Student</div>
+            <div class="p-org">Organised by: Ajeetha Buvi</div>
+          </div>
+        </div>
+
+        <div class="status-summary-grid">
+          <div class="status-item">
+            <span class="nta-badge answered" id="cntAnswered">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="status-item">
+            <span class="nta-badge not-answered" id="cntNotAnswered">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="status-item">
+            <span class="nta-badge not-visited" id="cntNotVisited">100</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="status-item">
+            <span class="nta-badge marked" id="cntMarked">0</span>
+            <span>Marked for Review</span>
+          </div>
+          <div class="status-item full">
+            <span class="nta-badge marked-answered" id="cntMarkedAnswered">0</span>
+            <span>Answered &amp; Marked (Counted for evaluation)</span>
+          </div>
+        </div>
+
+        <div class="palette-header">
+          <span id="paletteSectionTitle">Physics Palette</span>
+          <div class="palette-view-toggle">
+            <button type="button" id="palViewSubjectBtn" class="active">Section</button>
+            <button type="button" id="palViewAllBtn">All 100</button>
+          </div>
+        </div>
+
+        <div class="palette-grid-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="btn btn-danger" id="submitTestBtn">SUBMIT TEST</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- In-page Submit Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header" id="modalTitle">Confirm Test Submission — ARFA</div>
+      <div class="modal-body">
+        <p style="font-size:0.93rem;margin-bottom:8px;">Are you sure you want to submit your examination? Please review your attempt summary below:</p>
+        <table class="modal-summary-table">
+          <thead>
+            <tr>
+              <th>Question Status</th>
+              <th style="text-align:center;width:90px;">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Answered (Evaluated)</td>
+              <td style="text-align:center;font-weight:700;color:var(--nta-answered);" id="modAnswered">0</td>
+            </tr>
+            <tr>
+              <td>Answered &amp; Marked for Review (Evaluated)</td>
+              <td style="text-align:center;font-weight:700;color:var(--nta-marked);" id="modMarkedAnswered">0</td>
+            </tr>
+            <tr>
+              <td>Marked for Review Only (Not Evaluated)</td>
+              <td style="text-align:center;font-weight:700;" id="modMarked">0</td>
+            </tr>
+            <tr>
+              <td>Not Answered</td>
+              <td style="text-align:center;font-weight:700;color:var(--nta-not-answered);" id="modNotAnswered">0</td>
+            </tr>
+            <tr>
+              <td>Not Visited</td>
+              <td style="text-align:center;font-weight:700;color:var(--text-muted);" id="modNotVisited">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelSubmitBtn">Go Back</button>
+        <button type="button" class="btn btn-save" id="confirmSubmitBtn">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 3: RESULT SCORECARD & DETAILED ANALYSIS
+       ========================================================= -->
+  <section id="resultScreen" class="result-wrapper hidden" aria-label="Result Scorecard">
+    <div class="scorecard-hero">
+      <div>
+        <h2>ARFA (Ajeetha Revenge for Ajay) — Result Scorecard</h2>
+        <div class="scorecard-meta">
+          <span><strong>Organised by:</strong> Ajeetha Buvi</span>
+          <span><strong>Candidate:</strong> <span id="resName">Student</span></span>
+          <span><strong>Roll No.:</strong> <span id="resRoll">N/A</span></span>
+          <span><strong>Time Taken:</strong> <span id="resTimeTaken">00:00:00</span></span>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="printResultBtn">Print Scorecard</button>
+        <button type="button" class="btn btn-save" id="retakeTestBtn">Retake Test</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card primary">
+        <div class="kpi-value" id="kpiTotalScore">0 / 400</div>
+        <div class="kpi-label">Total Score</div>
+        <div class="kpi-sub" id="kpiPercent">0.0% | −0 neg marks</div>
+      </div>
+      <div class="kpi-card correct">
+        <div class="kpi-value" id="kpiCorrect">0</div>
+        <div class="kpi-label">Correct (+4 each)</div>
+        <div class="kpi-sub" id="kpiPosMarks">+0 marks</div>
+      </div>
+      <div class="kpi-card incorrect">
+        <div class="kpi-value" id="kpiIncorrect">0</div>
+        <div class="kpi-label">Incorrect (−1 each)</div>
+        <div class="kpi-sub" id="kpiNegMarks">0 marks deducted</div>
+      </div>
+      <div class="kpi-card unattempted">
+        <div class="kpi-value" id="kpiUnattempted">100</div>
+        <div class="kpi-label">Unattempted (0)</div>
+        <div class="kpi-sub">0 marks</div>
+      </div>
+      <div class="kpi-card accuracy">
+        <div class="kpi-value" id="kpiAccuracy">0.0%</div>
+        <div class="kpi-label">Accuracy</div>
+        <div class="kpi-sub" id="kpiAttempted">0 attempted</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Subject-Wise Performance Analysis</div>
+      <div class="card-body perf-table-wrap">
+        <table class="perf-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Total</th>
+              <th>Attempted</th>
+              <th>Correct</th>
+              <th>Incorrect</th>
+              <th>Unattempted</th>
+              <th>Net Score</th>
+              <th>Max Marks</th>
+              <th style="min-width:130px;">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody id="subjectPerfBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header review-controls">
+        <span>Complete Answer Key &amp; Step-by-Step Solution Review</span>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:12px;">
+          <div class="filter-group" id="statusFilterGroup">
+            <button type="button" class="filter-pill active" data-status="all">All</button>
+            <button type="button" class="filter-pill" data-status="correct">Correct</button>
+            <button type="button" class="filter-pill" data-status="incorrect">Incorrect</button>
+            <button type="button" class="filter-pill" data-status="unattempted">Unattempted</button>
+          </div>
+          <div class="filter-group" id="subjectFilterGroup">
+            <button type="button" class="filter-pill active" data-subj="all">All Subjects</button>
+            <button type="button" class="filter-pill" data-subj="Physics">Physics</button>
+            <button type="button" class="filter-pill" data-subj="Chemistry">Chemistry</button>
+            <button type="button" class="filter-pill" data-subj="Mathematics">Math</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT (100 Exact Questions + CBT Engine)
+       ========================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------
+         EXACT 100 JEE MAIN PATTERN QUESTIONS (IDs 1–100)
+         Physics: 1–33 (33) | Chemistry: 34–66 (33) | Math: 67–100 (34)
+         ans index: 0 = A, 1 = B, 2 = C, 3 = D
+         --------------------------------------------------------- */
+      const QUESTIONS = [
+        // ==================== PHYSICS (1 to 33) ====================
+        { id: 1, subject: "Physics", topic: "Units & Dimensions", q: "The dimensional formula of Planck's constant (h) is:", options: ["[ML²T⁻¹]", "[ML²T⁻²]", "[MLT⁻¹]", "[ML³T⁻¹]"], ans: 0, exp: "From E = hν, [h] = [E]/[ν] = [ML²T⁻²]/[T⁻¹] = [ML²T⁻¹]." },
+        { id: 2, subject: "Physics", topic: "Error Analysis", q: "If Z = A²B³ / (C√D) and the percentage errors in measuring A, B, C, and D are 1%, 2%, 3%, and 4% respectively, the maximum percentage error in Z is:", options: ["10%", "11%", "13%", "15%"], ans: 2, exp: "ΔZ/Z = 2(1%) + 3(2%) + 1(3%) + (1/2)(4%) = 2 + 6 + 3 + 2 = 13%." },
+        { id: 3, subject: "Physics", topic: "Kinematics 1D", q: "A ball is thrown vertically upwards with an initial speed of 20 m/s. Taking g = 10 m/s², the total time of flight is:", options: ["2 s", "4 s", "6 s", "8 s"], ans: 1, exp: "Total time of flight T = 2u/g = (2 × 20)/10 = 4 s." },
+        { id: 4, subject: "Physics", topic: "Kinematics 1D", q: "A particle starts from rest with uniform acceleration. The ratio of distances travelled in the 1st, 2nd, and 3rd seconds of its motion is:", options: ["1 : 2 : 3", "1 : 4 : 9", "1 : 3 : 5", "2 : 3 : 5"], ans: 2, exp: "Distance in n<sup>th</sup> second sₙ = u + (a/2)(2n − 1). For u = 0, s₁:s₂:s₃ = 1:3:5." },
+        { id: 5, subject: "Physics", topic: "Projectile Motion", q: "For a projectile launched from level ground, at what angle of projection θ is the horizontal range equal to the maximum height achieved?", options: ["tan⁻¹(1)", "tan⁻¹(2)", "tan⁻¹(3)", "tan⁻¹(4)"], ans: 3, exp: "R = H ⇒ (u²sin2θ)/g = (u²sin²θ)/(2g) ⇒ 2sinθcosθ = (sin²θ)/2 ⇒ tanθ = 4." },
+        { id: 6, subject: "Physics", topic: "Laws of Motion", q: "A 5 kg block rests on a rough horizontal floor with coefficient of static friction μ<sub>s</sub> = 0.4 (g = 10 m/s²). If a horizontal force of 15 N is applied to it, the frictional force acting on the block is:", options: ["20 N", "15 N", "5 N", "0 N"], ans: 1, exp: "Limiting friction f<sub>max</sub> = μ<sub>s</sub>mg = 0.4 × 5 × 10 = 20 N. Since applied force (15 N) &lt; 20 N, static friction balances it and equals 15 N." },
+        { id: 7, subject: "Physics", topic: "Work, Energy & Power", q: "A particle moves along the x-axis under a variable force F(x) = 3x² N. The work done by the force in displacing the particle from x = 0 to x = 2 m is:", options: ["4 J", "6 J", "8 J", "12 J"], ans: 2, exp: "W = ∫<sub>0</sub><sup>2</sup> 3x² dx = [x³]<sub>0</sub><sup>2</sup> = 2³ − 0 = 8 J." },
+        { id: 8, subject: "Physics", topic: "Momentum & Collisions", q: "A bullet of mass 20 g travelling at 200 m/s embeds itself into a stationary wooden block of mass 980 g. The common speed of the bullet-block system immediately after impact is:", options: ["2 m/s", "4 m/s", "5 m/s", "10 m/s"], ans: 1, exp: "By conservation of momentum, v = (0.02 × 200) / (0.02 + 0.98) = 4 / 1 = 4 m/s." },
+        { id: 9, subject: "Physics", topic: "Circular Motion", q: "A car turns on a flat circular road of radius 40 m with coefficient of static friction μ<sub>s</sub> = 0.4 (g = 10 m/s²). The maximum safe speed without skidding is:", options: ["4√10 m/s", "2√10 m/s", "16 m/s", "20 m/s"], ans: 0, exp: "v<sub>max</sub> = √(μ<sub>s</sub>gR) = √(0.4 × 10 × 40) = √160 = 4√10 m/s." },
+        { id: 10, subject: "Physics", topic: "Rotational Motion", q: "The moment of inertia of a uniform solid sphere of mass M and radius R about an axis tangent to its surface is:", options: ["(2/5)MR²", "(3/5)MR²", "(5/3)MR²", "(7/5)MR²"], ans: 3, exp: "By parallel axis theorem, I = (2/5)MR² + MR² = (7/5)MR²." },
+        { id: 11, subject: "Physics", topic: "Rolling Motion", q: "A uniform solid cylinder rolls down an incline without slipping. The ratio of its rotational kinetic energy to its total kinetic energy is:", options: ["1 : 2", "1 : 3", "2 : 3", "2 : 5"], ans: 1, exp: "K<sub>rot</sub> = (1/2)Iω² = (1/4)mv²; K<sub>trans</sub> = (1/2)mv²; K<sub>total</sub> = (3/4)mv². Hence K<sub>rot</sub>/K<sub>total</sub> = 1/3." },
+        { id: 12, subject: "Physics", topic: "Gravitation", q: "The acceleration due to gravity at a height h = R above Earth's surface (where R is Earth's radius and g is surface gravity) is:", options: ["g/2", "g/3", "g/4", "g/8"], ans: 2, exp: "g' = g / (1 + h/R)² = g / (1 + 1)² = g/4." },
+        { id: 13, subject: "Physics", topic: "Gravitation", q: "A planet has twice the mass and twice the radius of Earth. If Earth's escape velocity is 11.2 km/s, the escape velocity from this planet is:", options: ["11.2 km/s", "22.4 km/s", "5.6 km/s", "15.8 km/s"], ans: 0, exp: "v<sub>e</sub> = √(2GM/R). Scaling both M and R by 2 leaves v<sub>e</sub> unchanged at 11.2 km/s." },
+        { id: 14, subject: "Physics", topic: "Properties of Matter", q: "A metal wire is replaced by another wire of the same material having double the length and double the radius. Its Young's modulus:", options: ["Becomes half", "Becomes double", "Becomes four times", "Remains unchanged"], ans: 3, exp: "Young's modulus is an intrinsic property of the material and does not depend on wire dimensions." },
+        { id: 15, subject: "Physics", topic: "Fluid Mechanics", q: "Eight identical spherical raindrops, each falling with terminal velocity v, coalesce to form a single larger spherical drop. The new terminal velocity is:", options: ["2v", "4v", "8v", "16v"], ans: 1, exp: "Volume conservation gives R = 8<sup>1/3</sup>r = 2r. Since v<sub>t</sub> ∝ r², new terminal velocity v' = 2²v = 4v." },
+        { id: 16, subject: "Physics", topic: "Thermodynamics", q: "An ideal gas absorbs 500 J of heat and performs 200 J of work on its surroundings. The change in its internal energy ΔU is:", options: ["700 J", "300 J", "−300 J", "200 J"], ans: 1, exp: "By First Law of Thermodynamics, ΔU = Q − W = 500 − 200 = 300 J." },
+        { id: 17, subject: "Physics", topic: "Thermodynamics", q: "A Carnot engine operates between a hot reservoir at 600 K and a cold reservoir at 300 K. Its thermal efficiency is:", options: ["25%", "40%", "50%", "75%"], ans: 2, exp: "η = (1 − T<sub>C</sub>/T<sub>H</sub>) × 100% = (1 − 300/600) × 100% = 50%." },
+        { id: 18, subject: "Physics", topic: "Kinetic Theory of Gases", q: "At the same temperature, the ratio of the RMS speed of hydrogen gas (H₂, M = 2) to oxygen gas (O₂, M = 32) is:", options: ["4 : 1", "16 : 1", "1 : 4", "2 : 1"], ans: 0, exp: "v<sub>rms</sub> ∝ 1/√M, so v(H₂)/v(O₂) = √(32/2) = √16 = 4 : 1." },
+        { id: 19, subject: "Physics", topic: "SHM", q: "A simple pendulum has a time period of 2 s on Earth (gravity g). On a planet where acceleration due to gravity is g/4, its time period becomes:", options: ["1 s", "2 s", "4 s", "8 s"], ans: 2, exp: "T = 2π√(L/g) ⇒ T' = T√(g/(g/4)) = 2 × 2 = 4 s." },
+        { id: 20, subject: "Physics", topic: "Waves & Sound", q: "The ratio of the fundamental frequency of an open organ pipe to that of a closed organ pipe of the same length L is:", options: ["1 : 1", "2 : 1", "1 : 2", "4 : 1"], ans: 1, exp: "f<sub>open</sub> = v/(2L) and f<sub>closed</sub> = v/(4L), so f<sub>open</sub> : f<sub>closed</sub> = 2 : 1." },
+        { id: 21, subject: "Physics", topic: "Electrostatics", q: "Two point charges +q separated by distance d exert force F on each other. If each charge is doubled and the distance is halved, the new force is:", options: ["4F", "8F", "12F", "16F"], ans: 3, exp: "F' = k(2q)(2q)/(d/2)² = 4 / (1/4) × F = 16F." },
+        { id: 22, subject: "Physics", topic: "Capacitance", q: "Three capacitors of capacitance 6 μF each are connected in series. The equivalent capacitance of the combination is:", options: ["2 μF", "6 μF", "9 μF", "18 μF"], ans: 0, exp: "For equal capacitors in series, C<sub>eq</sub> = C/n = 6/3 = 2 μF." },
+        { id: 23, subject: "Physics", topic: "Current Electricity", q: "A uniform wire of resistance 16 Ω is stretched uniformly to double its original length at constant volume. Its new resistance is:", options: ["32 Ω", "48 Ω", "64 Ω", "16 Ω"], ans: 2, exp: "Stretching to n times length gives R' = n²R = 2² × 16 = 64 Ω." },
+        { id: 24, subject: "Physics", topic: "Current Electricity", q: "A 6 Ω and a 3 Ω resistor are connected in parallel, and this combination is connected in series with a 4 Ω resistor. The net equivalent resistance is:", options: ["4 Ω", "6 Ω", "9 Ω", "13 Ω"], ans: 1, exp: "R<sub>p</sub> = (6 × 3)/(6 + 3) = 2 Ω. R<sub>eq</sub> = 2 + 4 = 6 Ω." },
+        { id: 25, subject: "Physics", topic: "Magnetism", q: "The magnitude of the magnetic field at the centre of a single circular loop of radius R carrying a steady current I in vacuum is:", options: ["μ₀I / (2R)", "μ₀I / (2πR)", "μ₀I / (4πR)", "μ₀I / R"], ans: 0, exp: "By Biot–Savart law, B = μ₀I / (2R) at the centre of a circular loop." },
+        { id: 26, subject: "Physics", topic: "Electromagnetic Induction", q: "Magnetic flux through a 100-turn coil changes uniformly from 0.05 Wb to 0.01 Wb in 0.02 s. The magnitude of induced EMF is:", options: ["50 V", "100 V", "200 V", "400 V"], ans: 2, exp: "|ε| = N|ΔΦ/Δt| = 100 × (0.04 / 0.02) = 200 V." },
+        { id: 27, subject: "Physics", topic: "Alternating Current", q: "At resonance in a series LCR circuit (X<sub>L</sub> = X<sub>C</sub>), the total impedance Z of the circuit equals:", options: ["R", "√(R² + X<sub>L</sub>²)", "X<sub>L</sub> + X<sub>C</sub>", "0"], ans: 0, exp: "Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²). At resonance X<sub>L</sub> = X<sub>C</sub>, so Z = R." },
+        { id: 28, subject: "Physics", topic: "Electromagnetic Waves", q: "For a plane electromagnetic wave propagating in vacuum, the ratio of electric field amplitude (E₀) to magnetic field amplitude (B₀) is:", options: ["c²", "1/c", "c", "√c"], ans: 2, exp: "In vacuum, E₀ / B₀ = c (the speed of light)." },
+        { id: 29, subject: "Physics", topic: "Ray Optics", q: "A convex lens of focal length +20 cm forms a real image at a distance of 60 cm from the lens. The object distance is:", options: ["−15 cm", "−30 cm", "−40 cm", "−60 cm"], ans: 1, exp: "1/v − 1/u = 1/f ⇒ 1/u = 1/60 − 1/20 = −2/60 = −1/30 ⇒ u = −30 cm." },
+        { id: 30, subject: "Physics", topic: "Wave Optics", q: "In Young's double slit experiment, if the slit separation d is halved and the screen distance D is doubled, the fringe width β becomes:", options: ["Half", "Unchanged", "Double", "Four times"], ans: 3, exp: "β = λD/d ⇒ β' = λ(2D)/(d/2) = 4β." },
+        { id: 31, subject: "Physics", topic: "Dual Nature", q: "If the threshold wavelength for photoelectric emission from a metal is 4000 Å, its work function is approximately (hc ≈ 12400 eV·Å):", options: ["1.55 eV", "2.48 eV", "3.10 eV", "4.13 eV"], ans: 2, exp: "φ = hc / λ₀ = 12400 / 4000 = 3.10 eV." },
+        { id: 32, subject: "Physics", topic: "Atoms & Nuclei", q: "A radioactive sample has a half-life of 10 days. What fraction of the initial sample remains undecayed after 30 days?", options: ["1/8", "1/4", "1/6", "1/16"], ans: 0, exp: "Number of half-lives n = 30/10 = 3. Remaining fraction = (1/2)³ = 1/8." },
+        { id: 33, subject: "Physics", topic: "Semiconductors", q: "A two-input NAND gate whose output is connected to a NOT gate is logically equivalent to which logic gate?", options: ["OR gate", "AND gate", "NOR gate", "XOR gate"], ans: 1, exp: "By involution law, NOT(NAND(A, B)) = NOT(NOT(A·B)) = A·B (AND gate)." },
+
+        // ==================== CHEMISTRY (34 to 66) ====================
+        { id: 34, subject: "Chemistry", topic: "Mole Concept", q: "The number of moles of water present in 90 g of pure H₂O (molar mass = 18 g/mol) is:", options: ["3 mol", "4 mol", "5 mol", "6 mol"], ans: 2, exp: "n = mass / molar mass = 90 / 18 = 5 mol." },
+        { id: 35, subject: "Chemistry", topic: "Atomic Structure", q: "The maximum number of electrons that can be accommodated in a subshell with azimuthal quantum number l = 2 is:", options: ["6", "10", "14", "18"], ans: 1, exp: "l = 2 is the d-subshell, containing (2l + 1) = 5 orbitals, holding max 2 × 5 = 10 electrons." },
+        { id: 36, subject: "Chemistry", topic: "Atomic Structure", q: "According to Bohr's model, the radius of the second orbit (n = 2) of a hydrogen atom is (a₀ = 0.529 Å):", options: ["0.529 Å", "1.058 Å", "2.116 Å", "4.761 Å"], ans: 2, exp: "rₙ = 0.529 × n² Å = 0.529 × 4 = 2.116 Å." },
+        { id: 37, subject: "Chemistry", topic: "Periodic Properties", q: "Which of the following elements has the highest electronegativity on the Pauling scale?", options: ["Oxygen", "Chlorine", "Nitrogen", "Fluorine"], ans: 3, exp: "Fluorine is the most electronegative element (3.98 on the Pauling scale)." },
+        { id: 38, subject: "Chemistry", topic: "Chemical Bonding", q: "The hybridisation of the central atom and the molecular geometry of SF₆ are respectively:", options: ["sp³d², Octahedral", "sp³d, Trigonal bipyramidal", "sp³, Tetrahedral", "sp³d², Square planar"], ans: 0, exp: "SF₆ has 6 bond pairs and 0 lone pairs on S, giving sp³d² hybridisation and octahedral shape." },
+        { id: 39, subject: "Chemistry", topic: "Chemical Bonding", q: "According to Molecular Orbital Theory, the bond order of the N₂⁺ ion (13 electrons) is:", options: ["2.0", "2.5", "3.0", "1.5"], ans: 1, exp: "N₂ has 10 bonding and 4 antibonding e⁻ (BO = 3). N₂⁺ loses one bonding e⁻ → BO = (9 − 4)/2 = 2.5." },
+        { id: 40, subject: "Chemistry", topic: "Thermodynamics", q: "A chemical reaction is thermodynamically spontaneous at all temperatures when:", options: ["ΔH &gt; 0, ΔS &lt; 0", "ΔH &lt; 0, ΔS &lt; 0", "ΔH &lt; 0, ΔS &gt; 0", "ΔH &gt; 0, ΔS &gt; 0"], ans: 2, exp: "ΔG = ΔH − TΔS is always negative for all T &gt; 0 only if ΔH &lt; 0 and ΔS &gt; 0." },
+        { id: 41, subject: "Chemistry", topic: "Chemical Equilibrium", q: "For the gaseous equilibrium N₂(g) + 3H₂(g) ⇌ 2NH₃(g), the relation between K<sub>p</sub> and K<sub>c</sub> is:", options: ["K<sub>p</sub> = K<sub>c</sub>(RT)²", "K<sub>p</sub> = K<sub>c</sub>(RT)⁻¹", "K<sub>p</sub> = K<sub>c</sub>(RT)", "K<sub>p</sub> = K<sub>c</sub>(RT)⁻²"], ans: 3, exp: "Δn<sub>g</sub> = 2 − (1 + 3) = −2, so K<sub>p</sub> = K<sub>c</sub>(RT)⁻²." },
+        { id: 42, subject: "Chemistry", topic: "Ionic Equilibrium", q: "The pH of a 0.001 M aqueous solution of HCl (completely dissociated) at 298 K is:", options: ["1", "2", "3", "11"], ans: 2, exp: "[H⁺] = 10⁻³ M ⇒ pH = −log₁₀(10⁻³) = 3." },
+        { id: 43, subject: "Chemistry", topic: "Solutions", q: "Which of the following 0.1 M aqueous solutions exhibits the highest boiling point (assuming complete dissociation)?", options: ["Urea", "NaCl", "Na₂SO₄", "Al₂(SO₄)₃"], ans: 3, exp: "ΔT<sub>b</sub> = iK<sub>b</sub>m. van't Hoff factor i is highest for Al₂(SO₄)₃ (i = 5)." },
+        { id: 44, subject: "Chemistry", topic: "Redox Reactions", q: "The oxidation state of chromium (Cr) in K₂Cr₂O₇ is:", options: ["+3", "+5", "+6", "+7"], ans: 2, exp: "2(+1) + 2x + 7(−2) = 0 ⇒ 2x = 12 ⇒ x = +6." },
+        { id: 45, subject: "Chemistry", topic: "Electrochemistry", q: "How many Faradays of charge are required to reduce 1 mole of MnO₄⁻ to Mn²⁺ in acidic medium?", options: ["2 F", "3 F", "4 F", "5 F"], ans: 3, exp: "Mn shifts from +7 to +2, gaining 5 moles of electrons per mole of MnO₄⁻, which equals 5 F." },
+        { id: 46, subject: "Chemistry", topic: "Chemical Kinetics", q: "The half-life (t<sub>1/2</sub>) of a first-order reaction is:", options: ["Directly proportional to [A]₀", "Independent of [A]₀", "Inversely proportional to [A]₀", "Proportional to [A]₀²"], ans: 1, exp: "For first-order kinetics, t<sub>1/2</sub> = 0.693 / k, completely independent of initial concentration [A]₀." },
+        { id: 47, subject: "Chemistry", topic: "Chemical Kinetics", q: "What is the unit of the rate constant k for a zero-order reaction?", options: ["s⁻¹", "L mol⁻¹ s⁻¹", "mol L⁻¹ s⁻¹", "L² mol⁻² s⁻¹"], ans: 2, exp: "For zero order, Rate = k[A]⁰ = k, so k has units of concentration/time: mol L⁻¹ s⁻¹." },
+        { id: 48, subject: "Chemistry", topic: "d- & f-Block", q: "The spin-only magnetic moment of Fe²⁺ ion (atomic number 26) is closest to:", options: ["2.83 BM", "3.87 BM", "4.90 BM", "5.92 BM"], ans: 2, exp: "Fe²⁺ is [Ar]3d⁶ with n = 4 unpaired electrons. μ = √(4(4+2)) = √24 ≈ 4.90 BM." },
+        { id: 49, subject: "Chemistry", topic: "Coordination Compounds", q: "The correct IUPAC name of the complex K₄[Fe(CN)₆] is:", options: ["Potassium hexacyanidoferrate(II)", "Potassium hexacyanidoferrate(III)", "Potassium ferrocyanate(II)", "Hexacyano potassium iron(II)"], ans: 0, exp: "Oxidation state of Fe is +2 (4 + x − 6 = 0), so it is potassium hexacyanidoferrate(II)." },
+        { id: 50, subject: "Chemistry", topic: "Coordination Compounds", q: "The number of geometrical isomers shown by the square planar complex [Pt(NH₃)₂Cl₂] is:", options: ["1", "2", "3", "4"], ans: 1, exp: "MA₂B₂ square planar complexes show exactly 2 geometrical isomers: cis and trans." },
+        { id: 51, subject: "Chemistry", topic: "p-Block Elements", q: "Which oxide of nitrogen is commonly known as 'laughing gas'?", options: ["NO", "NO₂", "N₂O", "N₂O₅"], ans: 2, exp: "Nitrous oxide (N₂O) is called laughing gas." },
+        { id: 52, subject: "Chemistry", topic: "p-Block Elements", q: "The correct decreasing order of thermal stability among Group 15 hydrides is:", options: ["NH₃ &gt; PH₃ &gt; AsH₃ &gt; SbH₃", "SbH₃ &gt; AsH₃ &gt; PH₃ &gt; NH₃", "PH₃ &gt; NH₃ &gt; AsH₃ &gt; SbH₃", "NH₃ &gt; AsH₃ &gt; PH₃ &gt; SbH₃"], ans: 0, exp: "Down the group, M–H bond length increases and bond dissociation enthalpy decreases, reducing thermal stability." },
+        { id: 53, subject: "Chemistry", topic: "d- & f-Block", q: "Zirconium (Zr, 4d) and Hafnium (Hf, 5d) possess nearly identical atomic radii primarily due to:", options: ["Diagonal relationship", "Inert pair effect", "Lanthanoid contraction", "Strong screening of d-electrons"], ans: 2, exp: "Poor shielding by 4f electrons causes lanthanoid contraction, making 4d and 5d pairs nearly equal in size." },
+        { id: 54, subject: "Chemistry", topic: "GOC", q: "Which of the following carbocations is the most stable?", options: ["CH₃⁺", "CH₃CH₂⁺", "(CH₃)₂CH⁺", "(CH₃)₃C⁺"], ans: 3, exp: "Tertiary butyl carbocation (CH₃)₃C⁺ is stabilized by 9 α-hydrogen hyperconjugation structures and +I effects." },
+        { id: 55, subject: "Chemistry", topic: "GOC", q: "According to Hückel's rule, a cyclic, planar, fully conjugated molecule is aromatic if it contains how many π-electrons?", options: ["4n", "4n + 2", "2n + 1", "4n − 1"], ans: 1, exp: "Hückel's rule states aromatic systems possess (4n + 2) π-electrons (n = 0, 1, 2, ...)." },
+        { id: 56, subject: "Chemistry", topic: "GOC", q: "The total number of σ and π bonds in a benzene molecule (C₆H₆) are respectively:", options: ["6σ, 3π", "9σ, 3π", "12σ, 3π", "12σ, 6π"], ans: 2, exp: "Benzene has 6 C–C σ bonds + 6 C–H σ bonds = 12 σ bonds and 3 C=C π bonds." },
+        { id: 57, subject: "Chemistry", topic: "Hydrocarbons", q: "Reductive ozonolysis (O₃ followed by Zn/H₂O) of 2-butene yields 2 moles of:", options: ["Methanal", "Ethanal", "Propanone", "Ethanoic acid"], ans: 1, exp: "Cleaving CH₃–CH=CH–CH₃ gives 2 moles of CH₃CHO (ethanal)." },
+        { id: 58, subject: "Chemistry", topic: "Hydrocarbons", q: "The addition of HBr to propene in the presence of an organic peroxide (Kharasch effect) gives as the major product:", options: ["1-Bromopropane", "2-Bromopropane", "1,2-Dibromopropane", "Propan-1-ol"], ans: 0, exp: "Free-radical anti-Markovnikov addition places Br on the terminal carbon, forming 1-bromopropane." },
+        { id: 59, subject: "Chemistry", topic: "Haloalkanes", q: "Which alkyl halide reacts fastest with aqueous OH⁻ via the S<sub>N</sub>2 mechanism?", options: ["(CH₃)₃C–Cl", "(CH₃)₂CH–Br", "CH₃CH₂–Cl", "CH₃–I"], ans: 3, exp: "CH₃–I has the least steric hindrance and I⁻ is the best leaving group, making S<sub>N</sub>2 fastest." },
+        { id: 60, subject: "Chemistry", topic: "Alcohols & Phenols", q: "The Lucas reagent used to distinguish 1°, 2°, and 3° alcohols is:", options: ["Neutral FeCl₃", "Anhydrous ZnCl₂ + Conc. HCl", "Tollens' reagent", "Fehling's solution"], ans: 1, exp: "Lucas reagent consists of anhydrous ZnCl₂ and concentrated HCl." },
+        { id: 61, subject: "Chemistry", topic: "Alcohols & Phenols", q: "Among the following compounds, which is the strongest acid?", options: ["Ethanol", "p-Cresol", "Phenol", "p-Nitrophenol"], ans: 3, exp: "The −NO₂ group at the para position exerts strong −M and −I effects, strongly stabilizing the phenoxide ion." },
+        { id: 62, subject: "Chemistry", topic: "Aldehydes & Ketones", q: "Which of the following gives a positive iodoform test (yellow precipitate of CHI₃ with I₂/NaOH)?", options: ["Methanal", "Benzaldehyde", "Propanone", "Pentan-3-one"], ans: 2, exp: "Propanone (CH₃COCH₃) contains the required CH₃–C(=O)– methyl ketone group." },
+        { id: 63, subject: "Chemistry", topic: "Aldehydes & Ketones", q: "Aldehydes lacking an α-hydrogen (such as HCHO or C₆H₅CHO) undergo self-oxidation and reduction in concentrated alkali. This reaction is called:", options: ["Aldol condensation", "Cannizzaro reaction", "Reimer–Tiemann reaction", "Kolbe's reaction"], ans: 1, exp: "Cannizzaro reaction disproportionates non-enolisable aldehydes into an alcohol and a carboxylate salt." },
+        { id: 64, subject: "Chemistry", topic: "Amines", q: "The carbylamine test (CHCl₃ + alcoholic KOH, yielding foul-smelling isocyanide) is given exclusively by:", options: ["Primary amines", "Secondary amines", "Tertiary amines", "Quaternary ammonium salts"], ans: 0, exp: "Only 1° aliphatic and aromatic amines respond positively to the carbylamine reaction." },
+        { id: 65, subject: "Chemistry", topic: "Biomolecules", q: "In a double-stranded DNA helix, adenine (A) pairs with thymine (T) through how many hydrogen bonds?", options: ["1", "2", "3", "4"], ans: 1, exp: "A=T forms 2 hydrogen bonds, while G≡C forms 3 hydrogen bonds." },
+        { id: 66, subject: "Chemistry", topic: "Practical Chemistry", q: "In qualitative inorganic analysis, Group II cations are precipitated as sulphides by passing H₂S gas in the presence of:", options: ["NH₄OH + NH₄Cl", "Dilute HCl", "NaOH", "Conc. HNO₃"], ans: 1, exp: "Dilute HCl suppresses H₂S ionization via the common ion effect so only low-K<sub>sp</sub> Group II sulphides precipitate." },
+
+        // ==================== MATHEMATICS (67 to 100) ====================
+        { id: 67, subject: "Mathematics", topic: "Sets & Relations", q: "If n(A) = 40, n(B) = 35, and n(A ∩ B) = 15, then n(A ∪ B) equals:", options: ["55", "60", "65", "75"], ans: 1, exp: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 40 + 35 − 15 = 60." },
+        { id: 68, subject: "Mathematics", topic: "Functions", q: "The real domain of the function f(x) = √(x − 3) / (x − 5) is:", options: ["[3, ∞)", "(3, ∞) − {5}", "[3, ∞) − {5}", "(−∞, 3]"], ans: 2, exp: "Square root requires x − 3 ≥ 0 (x ≥ 3), and denominator requires x ≠ 5." },
+        { id: 69, subject: "Mathematics", topic: "Complex Numbers", q: "Where i = √(−1), the value of i¹⁰¹ is:", options: ["1", "−1", "i", "−i"], ans: 2, exp: "Since i⁴ = 1 and 101 = 4(25) + 1, i¹⁰¹ = i¹ = i." },
+        { id: 70, subject: "Mathematics", topic: "Complex Numbers", q: "The modulus of the complex number z = (3 + 4i) / (1 − i) is:", options: ["5/√2", "5", "√2", "5/2"], ans: 0, exp: "|z| = |3 + 4i| / |1 − i| = √(9+16) / √(1+1) = 5/√2." },
+        { id: 71, subject: "Mathematics", topic: "Quadratic Equations", q: "If α and β are the roots of x² − 5x + 6 = 0, then α² + β² equals:", options: ["11", "13", "19", "25"], ans: 1, exp: "α² + β² = (α + β)² − 2αβ = 5² − 2(6) = 25 − 12 = 13." },
+        { id: 72, subject: "Mathematics", topic: "Permutations & Combinations", q: "The number of distinct ways to arrange all letters of the word 'LEADER' is:", options: ["180", "240", "360", "720"], ans: 2, exp: "6 letters with E appearing twice ⇒ 6! / 2! = 720 / 2 = 360." },
+        { id: 73, subject: "Mathematics", topic: "Permutations & Combinations", q: "If <sup>n</sup>C₈ = <sup>n</sup>C₂, then the value of <sup>n</sup>C₂ is:", options: ["20", "36", "45", "90"], ans: 2, exp: "<sup>n</sup>C₈ = <sup>n</sup>C₂ gives n = 8 + 2 = 10. Thus ¹⁰C₂ = (10 × 9)/2 = 45." },
+        { id: 74, subject: "Mathematics", topic: "Binomial Theorem", q: "The coefficient of x² in the expansion of (1 + 2x)⁵ is:", options: ["10", "20", "32", "40"], ans: 3, exp: "General term coefficient of x² is ⁵C₂ × 2² = 10 × 4 = 40." },
+        { id: 75, subject: "Mathematics", topic: "Binomial Theorem", q: "The sum of the binomial coefficients ⁶C₀ + ⁶C₁ + ⁶C₂ + ... + ⁶C₆ is:", options: ["32", "48", "64", "128"], ans: 2, exp: "Sum of all binomial coefficients in (1 + x)ⁿ is 2ⁿ = 2⁶ = 64." },
+        { id: 76, subject: "Mathematics", topic: "Sequences & Series", q: "In an arithmetic progression, the 3rd term is 7 and the 7th term is 15. The sum of the first 10 terms is:", options: ["100", "110", "120", "130"], ans: 2, exp: "4d = 15 − 7 = 8 ⇒ d = 2, a = 3. S₁₀ = (10/2)[2(3) + 9(2)] = 5 × 24 = 120." },
+        { id: 77, subject: "Mathematics", topic: "Sequences & Series", q: "The sum of the infinite geometric series 1 + 1/3 + 1/9 + 1/27 + ... is:", options: ["3/2", "4/3", "2", "3"], ans: 0, exp: "S∞ = a / (1 − r) = 1 / (1 − 1/3) = 3/2." },
+        { id: 78, subject: "Mathematics", topic: "Sequences & Series", q: "For all real x &gt; 0, the minimum value of x + 9/x is:", options: ["3", "6", "9", "12"], ans: 1, exp: "By AM ≥ GM, (x + 9/x)/2 ≥ √(x · 9/x) = 3 ⇒ x + 9/x ≥ 6." },
+        { id: 79, subject: "Mathematics", topic: "Matrices & Determinants", q: "If A is a 3 × 3 matrix with |A| = 4, then the value of |2A| is:", options: ["8", "12", "16", "32"], ans: 3, exp: "For an n × n matrix, |kA| = kⁿ|A|. Thus |2A| = 2³ × 4 = 32." },
+        { id: 80, subject: "Mathematics", topic: "Matrices & Determinants", q: "If A is an invertible 3 × 3 matrix with |A| = 5, then |adj(A)| equals:", options: ["5", "15", "25", "125"], ans: 2, exp: "|adj(A)| = |A|ⁿ⁻¹ = 5³⁻¹ = 5² = 25." },
+        { id: 81, subject: "Mathematics", topic: "Determinants", q: 'The value of the 2 × 2 determinant <table class="math-det" aria-label="2 by 2 determinant with row 1: 2, 3 and row 2: 4, 7"><tr><td>2</td><td>3</td></tr><tr><td>4</td><td>7</td></tr></table> is:', options: ["−2", "2", "14", "26"], ans: 1, exp: "(2 × 7) − (3 × 4) = 14 − 12 = 2." },
+        { id: 82, subject: "Mathematics", topic: "Trigonometry", q: "The maximum value of the expression 3sin(x) + 4cos(x) for real x is:", options: ["3", "4", "5", "7"], ans: 2, exp: "Max value of a sin(x) + b cos(x) is √(a² + b²) = √(9 + 16) = 5." },
+        { id: 83, subject: "Mathematics", topic: "Inverse Trigonometry", q: "The principal value of sin⁻¹(sin(2π/3)) is:", options: ["π/3", "2π/3", "−π/3", "π/6"], ans: 0, exp: "Principal range is [−π/2, π/2]. Since sin(2π/3) = sin(π/3), the value is π/3." },
+        { id: 84, subject: "Mathematics", topic: "Straight Lines", q: "The perpendicular distance from the origin (0, 0) to the line 3x + 4y − 10 = 0 is:", options: ["1", "2", "5/2", "10"], ans: 1, exp: "d = |3(0) + 4(0) − 10| / √(3² + 4²) = 10 / 5 = 2." },
+        { id: 85, subject: "Mathematics", topic: "Circles", q: "The radius of the circle given by x² + y² − 6x + 8y − 11 = 0 is:", options: ["4", "5", "6", "7"], ans: 2, exp: "g = −3, f = 4, c = −11 ⇒ r = √(g² + f² − c) = √(9 + 16 + 11) = √36 = 6." },
+        { id: 86, subject: "Mathematics", topic: "Conic Sections", q: "The length of the latus rectum of the parabola y² = 12x is:", options: ["3", "6", "12", "24"], ans: 2, exp: "Comparing with y² = 4ax gives latus rectum = 4a = 12." },
+        { id: 87, subject: "Mathematics", topic: "Conic Sections", q: "The eccentricity of the ellipse x²/25 + y²/16 = 1 is:", options: ["3/5", "4/5", "3/4", "5/4"], ans: 0, exp: "e = √(1 − b²/a²) = √(1 − 16/25) = √(9/25) = 3/5." },
+        { id: 88, subject: "Mathematics", topic: "Limits", q: "Evaluate lim(x → 0) [sin(5x) / (3x)]:", options: ["3/5", "1", "5/3", "15"], ans: 2, exp: "lim(x → 0) (5/3) · [sin(5x)/(5x)] = 5/3." },
+        { id: 89, subject: "Mathematics", topic: "Limits", q: "Evaluate lim(x → 0) [(1 − cos(2x)) / x²]:", options: ["0", "1", "2", "4"], ans: 2, exp: "1 − cos(2x) = 2sin²(x), so lim(x → 0) 2(sin x / x)² = 2." },
+        { id: 90, subject: "Mathematics", topic: "Differentiation", q: "If y = ln(sin x), then dy/dx is equal to:", options: ["tan x", "cot x", "sec x", "−cot x"], ans: 1, exp: "By chain rule, dy/dx = (1 / sin x) · cos x = cot x." },
+        { id: 91, subject: "Mathematics", topic: "Application of Derivatives", q: "The slope of the tangent to the curve y = x³ − 3x + 2 at the point where x = 2 is:", options: ["6", "9", "12", "15"], ans: 1, exp: "dy/dx = 3x² − 3. At x = 2, slope = 3(4) − 3 = 9." },
+        { id: 92, subject: "Mathematics", topic: "Indefinite Integration", q: "The integral ∫ [2x / (1 + x²)] dx equals:", options: ["tan⁻¹(x) + C", "ln(1 + x²) + C", "2 ln(1 + x²) + C", "1/(1 + x²)² + C"], ans: 1, exp: "Put u = 1 + x² ⇒ du = 2x dx, giving ∫ du/u = ln(1 + x²) + C." },
+        { id: 93, subject: "Mathematics", topic: "Definite Integration", q: "The value of ∫<sub>0</sub><sup>π/2</sup> [sin x / (sin x + cos x)] dx is:", options: ["0", "π/4", "π/2", "π"], ans: 1, exp: "By King's property, I + I = ∫<sub>0</sub><sup>π/2</sup> 1 dx = π/2 ⇒ I = π/4." },
+        { id: 94, subject: "Mathematics", topic: "Definite Integration", q: "Evaluate ∫<sub>0</sub><sup>2</sup> (3x² + 2x) dx:", options: ["8", "10", "12", "14"], ans: 2, exp: "[x³ + x²]<sub>0</sub><sup>2</sup> = (8 + 4) − 0 = 12." },
+        { id: 95, subject: "Mathematics", topic: "Area Under Curves", q: "The area bounded by the curve y = x², the x-axis, and the vertical lines x = 0 and x = 3 is:", options: ["3 sq units", "6 sq units", "9 sq units", "27 sq units"], ans: 2, exp: "Area = ∫<sub>0</sub><sup>3</sup> x² dx = [x³/3]<sub>0</sub><sup>3</sup> = 27/3 = 9 sq units." },
+        { id: 96, subject: "Mathematics", topic: "Differential Equations", q: "The order and degree of the differential equation (d²y/dx²)³ + dy/dx + y = 0 are respectively:", options: ["Order 2, Degree 3", "Order 3, Degree 2", "Order 2, Degree 1", "Order 1, Degree 3"], ans: 0, exp: "Highest derivative is d²y/dx² (order 2), raised to power 3 (degree 3)." },
+        { id: 97, subject: "Mathematics", topic: "Vectors", q: "If a = 2i + 3j − k and b = i − 2j + 4k, then the dot product a · b equals:", options: ["−8", "−4", "4", "8"], ans: 0, exp: "a · b = (2)(1) + (3)(−2) + (−1)(4) = 2 − 6 − 4 = −8." },
+        { id: 98, subject: "Mathematics", topic: "3D Geometry", q: "If a line makes angles of 60° and 60° with the positive x-axis and y-axis respectively, then the acute angle it makes with the positive z-axis is:", options: ["30°", "45°", "60°", "90°"], ans: 1, exp: "cos²60° + cos²60° + cos²γ = 1 ⇒ 1/4 + 1/4 + cos²γ = 1 ⇒ cos²γ = 1/2 ⇒ γ = 45°." },
+        { id: 99, subject: "Mathematics", topic: "Probability", q: "Two fair dice are thrown simultaneously. The probability that the sum of the numbers obtained is 7 is:", options: ["1/12", "1/9", "1/6", "5/36"], ans: 2, exp: "Favourable pairs: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 out of 36 ⇒ 6/36 = 1/6." },
+        { id: 100, subject: "Mathematics", topic: "Statistics", q: "The variance of the first five natural numbers {1, 2, 3, 4, 5} is:", options: ["1", "2", "2.5", "3"], ans: 1, exp: "For first n natural numbers, σ² = (n² − 1)/12 = (25 − 1)/12 = 24/12 = 2." }
+      ];
+
+      const SUBJECT_RANGES = {
+        Physics: { start: 0, end: 32 },      // 33 questions
+        Chemistry: { start: 33, end: 65 },   // 33 questions
+        Mathematics: { start: 66, end: 99 }  // 34 questions
+      };
+
+      const OPT_LETTERS = ["A", "B", "C", "D"];
+
+      /* ---------------------------------------------------------
+         APPLICATION STATE
+         --------------------------------------------------------- */
+      const state = {
+        candidateName: "Student",
+        rollNo: "N/A",
+        durationMinutes: 180,
+        totalSeconds: 180 * 60,
+        remainingSeconds: 180 * 60,
+        timerId: null,
+        currentIndex: 0,
+        paletteMode: "subject", // "subject" | "all"
+        // Status per question index: 'not_visited' | 'not_answered' | 'answered' | 'marked' | 'marked_answered'
+        statuses: new Array(QUESTIONS.length).fill("not_visited"),
+        // Saved answer index (0..3) or null
+        answers: new Array(QUESTIONS.length).fill(null),
+        submitted: false,
+        filterStatus: "all",
+        filterSubject: "all"
+      };
+
+      /* ---------------------------------------------------------
+         DOM ELEMENT REFERENCES
+         --------------------------------------------------------- */
+      const el = {
+        welcomeScreen: document.getElementById("welcomeScreen"),
+        examScreen: document.getElementById("examScreen"),
+        resultScreen: document.getElementById("resultScreen"),
+        examHeaderRight: document.getElementById("examHeaderRight"),
+        headerCandidateName: document.getElementById("headerCandidateName"),
+        headerRollNo: document.getElementById("headerRollNo"),
+        timerPill: document.getElementById("timerPill"),
+        timerDisplay: document.getElementById("timerDisplay"),
+
+        studentNameInput: document.getElementById("studentNameInput"),
+        rollNoInput: document.getElementById("rollNoInput"),
+        durationSelect: document.getElementById("durationSelect"),
+        agreeCheckbox: document.getElementById("agreeCheckbox"),
+        agreeError: document.getElementById("agreeError"),
+        startTestBtn: document.getElementById("startTestBtn"),
+
+        tabPhysics: document.getElementById("tabPhysics"),
+        tabChemistry: document.getElementById("tabChemistry"),
+        tabMathematics: document.getElementById("tabMathematics"),
+        badgePhysics: document.getElementById("badgePhysics"),
+        badgeChemistry: document.getElementById("badgeChemistry"),
+        badgeMathematics: document.getElementById("badgeMathematics"),
+        mobilePaletteBtn: document.getElementById("mobilePaletteBtn"),
+
+        qNumberTitle: document.getElementById("qNumberTitle"),
+        qSubjectBadge: document.getElementById("qSubjectBadge"),
+        qTopicBadge: document.getElementById("qTopicBadge"),
+        qStem: document.getElementById("qStem"),
+        optionsList: document.getElementById("optionsList"),
+        qToast: document.getElementById("qToast"),
+
+        prevBtn: document.getElementById("prevBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        markNextBtn: document.getElementById("markNextBtn"),
+        saveNextBtn: document.getElementById("saveNextBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+
+        paletteSidebar: document.getElementById("paletteSidebar"),
+        avatarInitials: document.getElementById("avatarInitials"),
+        sidebarCandidateName: document.getElementById("sidebarCandidateName"),
+        cntAnswered: document.getElementById("cntAnswered"),
+        cntNotAnswered: document.getElementById("cntNotAnswered"),
+        cntNotVisited: document.getElementById("cntNotVisited"),
+        cntMarked: document.getElementById("cntMarked"),
+        cntMarkedAnswered: document.getElementById("cntMarkedAnswered"),
+        paletteSectionTitle: document.getElementById("paletteSectionTitle"),
+        palViewSubjectBtn: document.getElementById("palViewSubjectBtn"),
+        palViewAllBtn: document.getElementById("palViewAllBtn"),
+        paletteGrid: document.getElementById("paletteGrid"),
+        submitTestBtn: document.getElementById("submitTestBtn"),
+
+        submitModal: document.getElementById("submitModal"),
+        modAnswered: document.getElementById("modAnswered"),
+        modMarkedAnswered: document.getElementById("modMarkedAnswered"),
+        modMarked: document.getElementById("modMarked"),
+        modNotAnswered: document.getElementById("modNotAnswered"),
+        modNotVisited: document.getElementById("modNotVisited"),
+        cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+        confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+
+        resName: document.getElementById("resName"),
+        resRoll: document.getElementById("resRoll"),
+        resTimeTaken: document.getElementById("resTimeTaken"),
+        kpiTotalScore: document.getElementById("kpiTotalScore"),
+        kpiPercent: document.getElementById("kpiPercent"),
+        kpiCorrect: document.getElementById("kpiCorrect"),
+        kpiPosMarks: document.getElementById("kpiPosMarks"),
+        kpiIncorrect: document.getElementById("kpiIncorrect"),
+        kpiNegMarks: document.getElementById("kpiNegMarks"),
+        kpiUnattempted: document.getElementById("kpiUnattempted"),
+        kpiAccuracy: document.getElementById("kpiAccuracy"),
+        kpiAttempted: document.getElementById("kpiAttempted"),
+        subjectPerfBody: document.getElementById("subjectPerfBody"),
+        reviewList: document.getElementById("reviewList"),
+        printResultBtn: document.getElementById("printResultBtn"),
+        retakeTestBtn: document.getElementById("retakeTestBtn")
+      };
+
+      /* ---------------------------------------------------------
+         UTILITY HELPERS
+         --------------------------------------------------------- */
+      function formatTime(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        const h = String(Math.floor(safe / 3600)).padStart(2, "0");
+        const m = String(Math.floor((safe % 3600) / 60)).padStart(2, "0");
+        const s = String(safe % 60).padStart(2, "0");
+        return h + ":" + m + ":" + s;
+      }
+
+      function getInitials(name) {
+        const parts = (name || "ST").trim().split(/\s+/);
+        if (parts.length >= 2) {
+          return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+        return (parts[0].slice(0, 2) || "ST").toUpperCase();
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        el.qToast.textContent = msg;
+        el.qToast.classList.remove("hidden");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          el.qToast.classList.add("hidden");
+        }, 3200);
+      }
+
+      function getStatusCounts() {
+        const counts = {
+          answered: 0,
+          not_answered: 0,
+          not_visited: 0,
+          marked: 0,
+          marked_answered: 0
+        };
+        for (let i = 0; i < state.statuses.length; i++) {
+          counts[state.statuses[i]]++;
+        }
+        return counts;
+      }
+
+      function countAnsweredInSubject(subj) {
+        const range = SUBJECT_RANGES[subj];
+        let count = 0;
+        for (let i = range.start; i <= range.end; i++) {
+          if (state.answers[i] !== null) count++;
+        }
+        return count;
+      }
+
+      /* ---------------------------------------------------------
+         TIMER
+         --------------------------------------------------------- */
+      function updateTimerUI() {
+        el.timerDisplay.textContent = formatTime(state.remainingSeconds);
+        el.timerPill.classList.remove("warning", "danger");
+        if (state.remainingSeconds <= 300) {
+          el.timerPill.classList.add("danger");
+        } else if (state.remainingSeconds <= 900) {
+          el.timerPill.classList.add("warning");
+        }
+      }
+
+      function startTimer() {
+        if (state.timerId) clearInterval(state.timerId);
+        updateTimerUI();
+        state.timerId = setInterval(function () {
+          if (state.submitted) {
+            clearInterval(state.timerId);
+            return;
+          }
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId);
+            state.remainingSeconds = 0;
+            submitExamination();
+          }
+        }, 1000);
+      }
+
+      /* ---------------------------------------------------------
+         RENDERING: LIVE EXAM SCREEN
+         --------------------------------------------------------- */
+      function visitQuestion(index) {
+        if (index < 0 || index >= QUESTIONS.length) return;
+        state.currentIndex = index;
+        if (state.statuses[index] === "not_visited") {
+          state.statuses[index] = "not_answered";
+        }
+        renderQuestion();
+        renderTabsAndCounters();
+        renderPalette();
+        el.paletteSidebar.classList.remove("open");
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.currentIndex];
+        el.qNumberTitle.textContent = "Question No. " + q.id;
+        el.qSubjectBadge.textContent = q.subject;
+        el.qTopicBadge.textContent = q.topic;
+        el.qStem.innerHTML = q.q;
+
+        el.optionsList.innerHTML = "";
+        const selectedOpt = state.answers[state.currentIndex];
+
+        q.options.forEach(function (optHtml, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-row" + (selectedOpt === idx ? " selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", selectedOpt === idx ? "true" : "false");
+          btn.innerHTML =
+            '<span class="opt-radio" aria-hidden="true"></span>' +
+            '<span class="opt-label">(' + OPT_LETTERS[idx] + ')</span>' +
+            '<span class="opt-text">' + optHtml + '</span>';
+          btn.addEventListener("click", function () {
+            selectOption(idx);
+          });
+          el.optionsList.appendChild(btn);
+        });
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.nextBtn.disabled = state.currentIndex === QUESTIONS.length - 1;
+      }
+
+      function selectOption(optIdx) {
+        const idx = state.currentIndex;
+        state.answers[idx] = optIdx;
+        if (state.statuses[idx] === "marked" || state.statuses[idx] === "marked_answered") {
+          state.statuses[idx] = "marked_answered";
+        } else {
+          state.statuses[idx] = "answered";
+        }
+        renderQuestion();
+        renderTabsAndCounters();
+        renderPalette();
+      }
+
+      function renderTabsAndCounters() {
+        const currentSubj = QUESTIONS[state.currentIndex].subject;
+        el.tabPhysics.classList.toggle("active", currentSubj === "Physics");
+        el.tabChemistry.classList.toggle("active", currentSubj === "Chemistry");
+        el.tabMathematics.classList.toggle("active", currentSubj === "Mathematics");
+
+        el.badgePhysics.textContent = countAnsweredInSubject("Physics") + "/33";
+        el.badgeChemistry.textContent = countAnsweredInSubject("Chemistry") + "/33";
+        el.badgeMathematics.textContent = countAnsweredInSubject("Mathematics") + "/34";
+
+        const c = getStatusCounts();
+        el.cntAnswered.textContent = c.answered;
+        el.cntNotAnswered.textContent = c.not_answered;
+        el.cntNotVisited.textContent = c.not_visited;
+        el.cntMarked.textContent = c.marked;
+        el.cntMarkedAnswered.textContent = c.marked_answered;
+      }
+
+      function renderPalette() {
+        const currentSubj = QUESTIONS[state.currentIndex].subject;
+        let start = 0;
+        let end = QUESTIONS.length - 1;
+
+        if (state.paletteMode === "subject") {
+          const r = SUBJECT_RANGES[currentSubj];
+          start = r.start;
+          end = r.end;
+          el.paletteSectionTitle.textContent = currentSubj + " Palette";
+        } else {
+          el.paletteSectionTitle.textContent = "All 100 Questions";
+        }
+
+        el.paletteGrid.innerHTML = "";
+        for (let i = start; i <= end; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pal-btn " + state.statuses[i] + (i === state.currentIndex ? " current" : "");
+          btn.textContent = QUESTIONS[i].id;
+          btn.setAttribute("aria-label", "Question " + QUESTIONS[i].id);
+          btn.addEventListener("click", (function (qIdx) {
+            return function () {
+              visitQuestion(qIdx);
+            };
+          })(i));
+          el.paletteGrid.appendChild(btn);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         EXAM ACTIONS
+         --------------------------------------------------------- */
+      function startExam() {
+        if (!el.agreeCheckbox.checked) {
+          el.agreeError.classList.remove("hidden");
+          return;
+        }
+        el.agreeError.classList.add("hidden");
+
+        const rawName = el.studentNameInput.value.trim();
+        state.candidateName = rawName.length > 0 ? rawName : "Student";
+        const rawRoll = el.rollNoInput.value.trim();
+        state.rollNo = rawRoll.length > 0 ? rawRoll : "N/A";
+        state.durationMinutes = parseInt(el.durationSelect.value, 10) || 180;
+        state.totalSeconds = state.durationMinutes * 60;
+        state.remainingSeconds = state.totalSeconds;
+        state.submitted = false;
+        state.statuses.fill("not_visited");
+        state.answers.fill(null);
+
+        el.headerCandidateName.textContent = state.candidateName;
+        el.headerRollNo.textContent = "Roll: " + state.rollNo;
+        el.sidebarCandidateName.textContent = state.candidateName;
+        el.avatarInitials.textContent = getInitials(state.candidateName);
+
+        el.welcomeScreen.classList.add("hidden");
+        el.resultScreen.classList.add("hidden");
+        el.examScreen.classList.remove("hidden");
+        el.examHeaderRight.classList.remove("hidden");
+
+        visitQuestion(0);
+        startTimer();
+      }
+
+      function clearCurrentResponse() {
+        const idx = state.currentIndex;
+        state.answers[idx] = null;
+        state.statuses[idx] = "not_answered";
+        renderQuestion();
+        renderTabsAndCounters();
+        renderPalette();
+        showToast("Response cleared for Question " + QUESTIONS[idx].id + ".");
+      }
+
+      function markForReviewAndNext() {
+        const idx = state.currentIndex;
+        if (state.answers[idx] !== null) {
+          state.statuses[idx] = "marked_answered";
+        } else {
+          state.statuses[idx] = "marked";
+        }
+        if (idx < QUESTIONS.length - 1) {
+          visitQuestion(idx + 1);
+        } else {
+          renderTabsAndCounters();
+          renderPalette();
+          showToast("Question 100 marked for review. Click SUBMIT TEST when ready.");
+        }
+      }
+
+      function saveAndNext() {
+        const idx = state.currentIndex;
+        if (state.answers[idx] !== null) {
+          state.statuses[idx] = "answered";
+        } else {
+          state.statuses[idx] = "not_answered";
+        }
+        if (idx < QUESTIONS.length - 1) {
+          visitQuestion(idx + 1);
+        } else {
+          renderTabsAndCounters();
+          renderPalette();
+          showToast("You are on the last question (Q100). Response saved! Click SUBMIT TEST to finish.");
+        }
+      }
+
+      function nextQuestionOnly() {
+        const idx = state.currentIndex;
+        if (idx < QUESTIONS.length - 1) {
+          visitQuestion(idx + 1);
+        } else {
+          showToast("You have reached Question 100.");
+        }
+      }
+
+      function openSubmitModal() {
+        const c = getStatusCounts();
+        el.modAnswered.textContent = c.answered;
+        el.modMarkedAnswered.textContent = c.marked_answered;
+        el.modMarked.textContent = c.marked;
+        el.modNotAnswered.textContent = c.not_answered;
+        el.modNotVisited.textContent = c.not_visited;
+        el.submitModal.classList.remove("hidden");
+      }
+
+      function closeSubmitModal() {
+        el.submitModal.classList.add("hidden");
+      }
+
+      /* ---------------------------------------------------------
+         SCORING & RESULT RENDERING
+         --------------------------------------------------------- */
+      function submitExamination() {
+        if (state.submitted) return;
+        state.submitted = true;
+        if (state.timerId) clearInterval(state.timerId);
+        closeSubmitModal();
+        el.paletteSidebar.classList.remove("open");
+
+        const timeTakenSec = Math.max(0, state.totalSeconds - state.remainingSeconds);
+
+        const statsBySubj = {
+          Physics: { total: 0, attempted: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 },
+          Chemistry: { total: 0, attempted: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 },
+          Mathematics: { total: 0, attempted: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 }
+        };
+
+        let totalCorrect = 0;
+        let totalIncorrect = 0;
+        let totalUnattempted = 0;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          const s = statsBySubj[q.subject];
+          s.total++;
+          const userAns = state.answers[i];
+
+          if (userAns === null) {
+            s.unattempted++;
+            totalUnattempted++;
+          } else if (userAns === q.ans) {
+            s.attempted++;
+            s.correct++;
+            s.score += 4;
+            totalCorrect++;
+          } else {
+            s.attempted++;
+            s.incorrect++;
+            s.score -= 1;
+            totalIncorrect++;
+          }
+        }
+
+        const totalAttempted = totalCorrect + totalIncorrect;
+        const posMarks = totalCorrect * 4;
+        const negMarks = totalIncorrect * 1;
+        const netScore = posMarks - negMarks;
+        const maxMarks = QUESTIONS.length * 4;
+        const percentage = ((netScore / maxMarks) * 100).toFixed(1);
+        const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) : "0.0";
+
+        // Populate Hero & KPIs
+        el.resName.textContent = state.candidateName;
+        el.resRoll.textContent = state.rollNo;
+        el.resTimeTaken.textContent = formatTime(timeTakenSec);
+
+        el.kpiTotalScore.textContent = netScore + " / " + maxMarks;
+        el.kpiPercent.textContent = percentage + "% | −" + negMarks + " neg marks";
+        el.kpiCorrect.textContent = totalCorrect;
+        el.kpiPosMarks.textContent = "+" + posMarks + " marks";
+        el.kpiIncorrect.textContent = totalIncorrect;
+        el.kpiNegMarks.textContent = negMarks + " marks deducted";
+        el.kpiUnattempted.textContent = totalUnattempted;
+        el.kpiAccuracy.textContent = accuracy + "%";
+        el.kpiAttempted.textContent = totalAttempted + " attempted";
+
+        // Subject-Wise Performance Table
+        el.subjectPerfBody.innerHTML = "";
+        ["Physics", "Chemistry", "Mathematics"].forEach(function (subj) {
+          const s = statsBySubj[subj];
+          const acc = s.attempted > 0 ? ((s.correct / s.attempted) * 100).toFixed(1) : "0.0";
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + subj + "</td>" +
+            "<td>" + s.total + "</td>" +
+            "<td>" + s.attempted + "</td>" +
+            '<td style="color:var(--nta-answered);font-weight:700;">' + s.correct + "</td>" +
+            '<td style="color:var(--nta-not-answered);font-weight:700;">' + s.incorrect + "</td>" +
+            "<td>" + s.unattempted + "</td>" +
+            "<td><strong>" + s.score + "</strong></td>" +
+            "<td>" + (s.total * 4) + "</td>" +
+            '<td><div><strong>' + acc + '%</strong></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:' + acc + '%;"></div></div></td>';
+          el.subjectPerfBody.appendChild(tr);
+        });
+
+        const totalRow = document.createElement("tr");
+        totalRow.className = "total-row";
+        totalRow.innerHTML =
+          "<td>Total</td>" +
+          "<td>" + QUESTIONS.length + "</td>" +
+          "<td>" + totalAttempted + "</td>" +
+          "<td>" + totalCorrect + "</td>" +
+          "<td>" + totalIncorrect + "</td>" +
+          "<td>" + totalUnattempted + "</td>" +
+          "<td>" + netScore + "</td>" +
+          "<td>" + maxMarks + "</td>" +
+          "<td>" + accuracy + "%</td>";
+        el.subjectPerfBody.appendChild(totalRow);
+
+        // Reset review filters & render
+        state.filterStatus = "all";
+        state.filterSubject = "all";
+        document.querySelectorAll("#statusFilterGroup .filter-pill").forEach(function (p) {
+          p.classList.toggle("active", p.dataset.status === "all");
+        });
+        document.querySelectorAll("#subjectFilterGroup .filter-pill").forEach(function (p) {
+          p.classList.toggle("active", p.dataset.subj === "all");
+        });
+        renderReviewList();
+
+        el.examScreen.classList.add("hidden");
+        el.examHeaderRight.classList.add("hidden");
+        el.resultScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderReviewList() {
+        el.reviewList.innerHTML = "";
+        let renderedCount = 0;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          const userAns = state.answers[i];
+          const status = userAns === null ? "unattempted" : userAns === q.ans ? "correct" : "incorrect";
+
+          if (state.filterStatus !== "all" && state.filterStatus !== status) continue;
+          if (state.filterSubject !== "all" && state.filterSubject !== q.subject) continue;
+
+          renderedCount++;
+          const card = document.createElement("div");
+          card.className = "review-card status-" + status;
+
+          const marksBadge =
+            status === "correct"
+              ? '<span class="rev-marks pos">Correct (+4)</span>'
+              : status === "incorrect"
+              ? '<span class="rev-marks neg">Incorrect (−1)</span>'
+              : '<span class="rev-marks zero">Unattempted (0)</span>';
+
+          const userAnsText =
+            userAns === null
+              ? "Not Attempted"
+              : "(" + OPT_LETTERS[userAns] + ") " + q.options[userAns];
+          const userBoxClass =
+            status === "correct"
+              ? "rev-ans-box user-correct"
+              : status === "incorrect"
+              ? "rev-ans-box user-wrong"
+              : "rev-ans-box";
+
+          card.innerHTML =
+            '<div class="review-card-head">' +
+              '<div class="q-badges">' +
+                '<strong style="color:var(--navy);margin-right:4px;">Q' + q.id + '.</strong>' +
+                '<span class="meta-tag subject">' + q.subject + '</span>' +
+                '<span class="meta-tag topic">' + q.topic + '</span>' +
+              '</div>' +
+              marksBadge +
+            '</div>' +
+            '<div class="rev-question">' + q.q + '</div>' +
+            '<div class="rev-answers-row">' +
+              '<div class="' + userBoxClass + '"><strong>Your Answer:</strong> ' + userAnsText + '</div>' +
+              '<div class="rev-ans-box correct-key"><strong>Correct Answer:</strong> (' + OPT_LETTERS[q.ans] + ') ' + q.options[q.ans] + '</div>' +
+            '</div>' +
+            '<div class="rev-exp"><strong>Solution:</strong> ' + q.exp + '</div>';
+
+          el.reviewList.appendChild(card);
+        }
+
+        if (renderedCount === 0) {
+          el.reviewList.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:24px;">No questions match the selected filters.</div>';
+        }
+      }
+
+      function retakeTest() {
+        if (state.timerId) clearInterval(state.timerId);
+        state.submitted = false;
+        state.currentIndex = 0;
+        state.statuses.fill("not_visited");
+        state.answers.fill(null);
+        el.agreeCheckbox.checked = false;
+        el.agreeError.classList.add("hidden");
+
+        el.resultScreen.classList.add("hidden");
+        el.examScreen.classList.add("hidden");
+        el.examHeaderRight.classList.add("hidden");
+        el.welcomeScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ---------------------------------------------------------
+         EVENT LISTENERS
+         --------------------------------------------------------- */
+      el.startTestBtn.addEventListener("click", startExam);
+      el.agreeCheckbox.addEventListener("change", function () {
+        if (el.agreeCheckbox.checked) el.agreeError.classList.add("hidden");
+      });
+
+      el.tabPhysics.addEventListener("click", function () { visitQuestion(SUBJECT_RANGES.Physics.start); });
+      el.tabChemistry.addEventListener("click", function () { visitQuestion(SUBJECT_RANGES.Chemistry.start); });
+      el.tabMathematics.addEventListener("click", function () { visitQuestion(SUBJECT_RANGES.Mathematics.start); });
+
+      el.prevBtn.addEventListener("click", function () {
+        if (state.currentIndex > 0) visitQuestion(state.currentIndex - 1);
+      });
+      el.clearBtn.addEventListener("click", clearCurrentResponse);
+      el.markNextBtn.addEventListener("click", markForReviewAndNext);
+      el.saveNextBtn.addEventListener("click", saveAndNext);
+      el.nextBtn.addEventListener("click", nextQuestionOnly);
+
+      el.palViewSubjectBtn.addEventListener("click", function () {
+        state.paletteMode = "subject";
+        el.palViewSubjectBtn.classList.add("active");
+        el.palViewAllBtn.classList.remove("active");
+        renderPalette();
+      });
+
+      el.palViewAllBtn.addEventListener("click", function () {
+        state.paletteMode = "all";
+        el.palViewAllBtn.classList.add("active");
+        el.palViewSubjectBtn.classList.remove("active");
+        renderPalette();
+      });
+
+      el.mobilePaletteBtn.addEventListener("click", function () {
+        el.paletteSidebar.classList.toggle("open");
+      });
+
+      el.submitTestBtn.addEventListener("click", openSubmitModal);
+      el.cancelSubmitBtn.addEventListener("click", closeSubmitModal);
+      el.confirmSubmitBtn.addEventListener("click", submitExamination);
+
+      el.printResultBtn.addEventListener("click", function () { window.print(); });
+      el.retakeTestBtn.addEventListener("click", retakeTest);
+
+      document.querySelectorAll("#statusFilterGroup .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          state.filterStatus = pill.dataset.status;
+          document.querySelectorAll("#statusFilterGroup .filter-pill").forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          renderReviewList();
+        });
+      });
+
+      document.querySelectorAll("#subjectFilterGroup .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          state.filterSubject = pill.dataset.subj;
+          document.querySelectorAll("#subjectFilterGroup .filter-pill").forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          renderReviewList();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
